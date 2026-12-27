@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#090D16" />
   <link rel="manifest" href="/manifest.json" />
-  <title>TradePilot AI — Chart Scanner, Time Machine &amp; P&amp;L Journal</title>
+  <title>TradePilot AI by Shaikh Shahbaz — Chart Scanner, Time Machine &amp; P&amp;L Journal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -49,6 +49,21 @@
       border-color: rgba(96, 165, 250, 0.4);
       box-shadow: 0 4px 16px rgba(37, 99, 235, 0.28);
     }
+    .dir-btn {
+      padding: 8px 12px; border-radius: 12px; font-weight: 700; font-size: 12px;
+      cursor: pointer; border: 1px solid transparent; transition: all 0.15s;
+    }
+    .dir-btn-long {
+      background-color: #059669; color: #FFFFFF; border-color: #34D399;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);
+    }
+    .dir-btn-short {
+      background-color: #E11D48; color: #FFFFFF; border-color: #FB7185;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+    }
+    .dir-btn-idle {
+      background-color: #1E293B; color: #94A3B8; border-color: rgba(148, 163, 184, 0.15);
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .cal-cell {
@@ -61,6 +76,65 @@
     .cal-loss { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.35); }
     @keyframes spin { to { transform: rotate(360deg); } }
     .spinner { width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,0.25); border-top-color: #FFF; border-radius: 9999px; animation: spin 0.7s linear infinite; display: inline-block; }
+
+    /* ===== ROYAL ANIMATED BRANDING: SHAIKH SHAHBAZ ===== */
+    .font-royal { font-family: "Cinzel", Georgia, serif; }
+    @keyframes royalGoldFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes royalGlowPulse {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.45)) drop-shadow(0 0 18px rgba(251, 191, 36, 0.18)); }
+      50% { filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.78)) drop-shadow(0 0 28px rgba(245, 158, 11, 0.38)); }
+    }
+    @keyframes shineSweep {
+      0% { transform: translateX(-140%) skewX(-24deg); }
+      45%, 100% { transform: translateX(260%) skewX(-24deg); }
+    }
+    @keyframes crownFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-2.5px) scale(1.07); }
+    }
+    @keyframes borderAura {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.32), 0 8px 30px rgba(245, 158, 11, 0.12), inset 0 1px 0 rgba(254, 243, 199, 0.14); }
+      50% { box-shadow: 0 0 0 1px rgba(253, 224, 71, 0.62), 0 10px 36px rgba(245, 158, 11, 0.24), inset 0 1px 0 rgba(254, 243, 199, 0.28); }
+    }
+    .royal-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(28, 22, 12, 0.92) 50%, rgba(11, 17, 32, 0.96) 100%);
+      animation: borderAura 3.6s ease-in-out infinite;
+    }
+    .royal-banner::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 38%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.14), transparent);
+      pointer-events: none;
+      animation: shineSweep 4.2s ease-in-out infinite;
+    }
+    .royal-name-text {
+      background: linear-gradient(90deg, #B45309 0%, #FDE68A 22%, #FFFFFF 36%, #F59E0B 52%, #FEF08A 72%, #D97706 88%, #FDE68A 100%);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: royalGoldFlow 4.5s linear infinite, royalGlowPulse 3s ease-in-out infinite;
+      letter-spacing: 0.14em;
+    }
+    .royal-name-mini {
+      background: linear-gradient(90deg, #F59E0B, #FEF08A, #FFFFFF, #F59E0B);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: royalGoldFlow 4s linear infinite;
+      letter-spacing: 0.08em;
+    }
+    .crown-float { display: inline-block; animation: crownFloat 2.6s ease-in-out infinite; }
   </style>
 </head>
 <body class="pb-14">
@@ -74,7 +148,13 @@
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-emerald-400 flex items-center justify-center font-extrabold text-slate-950 text-base shadow-lg">TP</div>
         <div>
-          <div class="font-bold text-sm sm:text-base tracking-tight text-white leading-tight">TradePilot <span class="text-blue-400">AI</span></div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-bold text-sm sm:text-base tracking-tight text-white leading-tight">TradePilot <span class="text-blue-400">AI</span></span>
+            <span class="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/35 text-[10px] font-bold">
+              <span class="text-amber-300">♛</span>
+              <span class="font-royal royal-name-mini uppercase">Shaikh Shahbaz</span>
+            </span>
+          </div>
           <div class="text-[11px] text-slate-400 leading-tight">Chart Scanner • Time Machine • Journal</div>
         </div>
       </div>
@@ -96,36 +176,73 @@
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 pt-5 space-y-5">
+  <main class="max-w-6xl mx-auto px-4 pt-4 space-y-5">
+
+    <!-- ==================== ROYAL FOUNDER SIGNATURE BANNER ==================== -->
+    <div class="royal-banner px-4 py-3 sm:px-6 sm:py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3 z-10">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-300 via-yellow-500 to-amber-700 p-[1.5px] shadow-lg shadow-amber-500/20 shrink-0">
+          <div class="w-full h-full rounded-[10px] bg-[#0B1120] flex items-center justify-center text-lg">
+            <span class="crown-float text-amber-300">♛</span>
+          </div>
+        </div>
+        <div class="text-center sm:text-left">
+          <div class="text-[10px] font-semibold uppercase tracking-[0.26em] text-amber-300/80">Official Trading Suite • Engineered By</div>
+          <div class="font-royal royal-name-text text-lg sm:text-2xl font-black uppercase leading-tight mt-0.5">
+            SHAIKH SHAHBAZ
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 z-10">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/35 text-[11px] font-semibold text-amber-200 tracking-wide">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
+          <span>FOUNDER EDITION</span>
+        </span>
+      </div>
+    </div>
 
     <!-- ==================== TAB 1: AI CHART SCANNER ==================== -->
     <section id="tab-scanner" class="tab-panel space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Upload Column -->
         <div class="lg:col-span-6 glass-card p-5 space-y-4">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <div>
               <h2 class="text-base font-bold text-white">Upload TradingView / MT5 Chart</h2>
-              <p class="text-xs text-slate-400 mt-0.5">Screenshot upload karein ya keyboard se <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono-num">Ctrl+V</kbd> paste karein</p>
+              <p class="text-xs text-slate-400 mt-0.5">Upload a screenshot or press <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-mono-num">Ctrl+V</kbd> to paste</p>
             </div>
-            <button type="button" id="loadDemoSetupBtn" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-semibold cursor-pointer">Demo Setup</button>
+            <button type="button" id="loadDemoSetupBtn" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-semibold cursor-pointer shrink-0">Demo Setup</button>
           </div>
 
-          <label id="dropZone" for="chartFileInput" class="block relative rounded-2xl border-2 border-dashed border-slate-700 hover:border-blue-500 bg-[#0B1120] p-5 text-center cursor-pointer transition min-h-[240px] flex flex-col items-center justify-center overflow-hidden">
+          <label id="dropZone" for="chartFileInput" class="block relative rounded-2xl border-2 border-dashed border-slate-700 hover:border-blue-500 bg-[#0B1120] p-4 text-center cursor-pointer transition min-h-[250px] flex flex-col items-center justify-center overflow-hidden">
             <input id="chartFileInput" type="file" accept="image/*" class="hidden" />
             <div id="uploadPlaceholder" class="space-y-2">
               <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-2xl">📈</div>
               <div class="text-sm font-semibold text-slate-200">Click to Upload or Drag Chart Screenshot</div>
-              <div class="text-xs text-slate-400">PNG / JPG • XAUUSD, Forex, Crypto, Nifty, Stocks</div>
+              <div class="text-xs text-slate-400">PNG / JPG • XAUUSD, Forex, Crypto, Indices, Stocks</div>
             </div>
             <div id="chartPreviewWrap" class="hidden relative w-full">
-              <img id="chartPreviewImg" alt="Uploaded Chart" class="w-full max-h-[340px] object-contain rounded-xl" />
-              <!-- Visual Price Level Overlay Lines -->
+              <img id="chartPreviewImg" alt="Uploaded Chart" class="w-full max-h-[340px] object-contain rounded-xl block" />
+              <!-- Dynamic LONG / SHORT Visual Price Level Overlay -->
               <div id="chartOverlayLayer" class="hidden absolute inset-0 pointer-events-none rounded-xl overflow-hidden">
-                <div class="absolute left-0 right-0 top-[18%] border-t-2 border-dashed border-emerald-400 flex justify-end pr-2"><span id="ovTp2" class=" -mt-5 px-2 py-0.5 rounded bg-emerald-500 text-slate-950 font-mono-num text-[10px] font-bold">TP2</span></div>
-                <div class="absolute left-0 right-0 top-[32%] border-t-2 border-dashed border-emerald-300 flex justify-end pr-2"><span id="ovTp1" class="-mt-5 px-2 py-0.5 rounded bg-emerald-400 text-slate-950 font-mono-num text-[10px] font-bold">TP1</span></div>
-                <div class="absolute left-0 right-0 top-[54%] border-t-2 border-blue-400 flex justify-end pr-2"><span id="ovEntry" class="-mt-5 px-2 py-0.5 rounded bg-blue-500 text-white font-mono-num text-[10px] font-bold">ENTRY</span></div>
-                <div class="absolute left-0 right-0 top-[76%] border-t-2 border-dashed border-rose-500 flex justify-end pr-2"><span id="ovSl" class="-mt-5 px-2 py-0.5 rounded bg-rose-500 text-white font-mono-num text-[10px] font-bold">SL</span></div>
+                <!-- Shaded Reward & Risk Zones (like TradingView Position Tool) -->
+                <div id="ovRewardZone" class="absolute left-0 right-0 transition-all duration-300" style="background: rgba(16, 185, 129, 0.13); top: 18%; height: 36%;"></div>
+                <div id="ovRiskZone" class="absolute left-0 right-0 transition-all duration-300" style="background: rgba(244, 63, 94, 0.14); top: 54%; height: 22%;"></div>
+
+                <!-- Dynamic Horizontal Level Lines -->
+                <div id="ovLineTp2" class="absolute left-0 right-0 border-t-2 border-dashed border-emerald-400 flex justify-end pr-2 transition-all duration-300" style="top: 14%;">
+                  <span id="ovTp2" class="-translate-y-1/2 px-2 py-0.5 rounded bg-emerald-500 text-slate-950 font-mono-num text-[10px] font-bold shadow">TP2</span>
+                </div>
+                <div id="ovLineTp1" class="absolute left-0 right-0 border-t-2 border-dashed border-emerald-300 flex justify-end pr-2 transition-all duration-300" style="top: 30%;">
+                  <span id="ovTp1" class="-translate-y-1/2 px-2 py-0.5 rounded bg-emerald-400 text-slate-950 font-mono-num text-[10px] font-bold shadow">TP1</span>
+                </div>
+                <div id="ovLineEntry" class="absolute left-0 right-0 border-t-2 border-blue-400 flex justify-end pr-2 transition-all duration-300" style="top: 52%;">
+                  <span id="ovEntry" class="-translate-y-1/2 px-2 py-0.5 rounded bg-blue-500 text-white font-mono-num text-[10px] font-bold shadow">ENTRY</span>
+                </div>
+                <div id="ovLineSl" class="absolute left-0 right-0 border-t-2 border-dashed border-rose-500 flex justify-end pr-2 transition-all duration-300" style="top: 78%;">
+                  <span id="ovSl" class="-translate-y-1/2 px-2 py-0.5 rounded bg-rose-500 text-white font-mono-num text-[10px] font-bold shadow">SL</span>
+                </div>
               </div>
             </div>
           </label>
@@ -154,8 +271,8 @@
         <div class="lg:col-span-6 glass-card p-5 flex flex-col justify-between space-y-4">
           <div id="scanEmptyState" class="flex-1 flex flex-col items-center justify-center text-center py-12 space-y-3">
             <div class="w-14 h-14 rounded-2xl bg-slate-800/80 flex items-center justify-center text-2xl">🎯</div>
-            <h3 class="text-sm font-bold text-slate-200">AI Trading Plan Yahan Dikhega</h3>
-            <p class="text-xs text-slate-400 max-w-xs leading-relaxed">Chart screenshot upload karte hi AI Entry, Stop Loss, TP1, TP2, Risk:Reward aur invalidation rules extract karke dega.</p>
+            <h3 class="text-sm font-bold text-slate-200">Your AI Trading Plan Appears Here</h3>
+            <p class="text-xs text-slate-400 max-w-xs leading-relaxed">Upload any chart screenshot to extract Entry, Stop Loss, TP1, TP2, Risk:Reward ratio, and structural invalidation levels.</p>
           </div>
 
           <div id="scanResultBox" class="hidden space-y-4">
@@ -205,7 +322,7 @@
 
             <ul id="resChecklist" class="space-y-1.5 text-xs text-slate-300"></ul>
 
-            <!-- Killer Workflow Action Buttons -->
+            <!-- Workflow Action Buttons -->
             <div class="grid grid-cols-2 gap-2.5 pt-1">
               <button type="button" id="sendToSimBtn" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">⚡ Run 10K Time Machine</button>
               <button type="button" id="sendToCalcBtn" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-700 cursor-pointer">🧮 Calculate Lot Size</button>
@@ -223,7 +340,7 @@
         <div class="lg:col-span-4 glass-card p-5 space-y-3.5">
           <div>
             <h2 class="text-base font-bold text-white">⚡ Time Machine Simulator</h2>
-            <p class="text-xs text-slate-400 mt-0.5">10,000 Geometric Brownian Motion paths chala kar Target vs Stop Loss probability nikalta hai.</p>
+            <p class="text-xs text-slate-400 mt-0.5">Runs 10,000 Geometric Brownian Motion paths to estimate Target vs. Stop Loss hit probabilities.</p>
           </div>
 
           <div>
@@ -233,13 +350,13 @@
               <option value="1.15">XAU/USD Gold (Daily Swing • 1.15%/day)</option>
               <option value="0.35">EUR/USD Forex (1H • 0.35%/bar)</option>
               <option value="2.40">BTC/USD Crypto (Daily • 2.40%/day)</option>
-              <option value="1.00">NIFTY / Indian Stocks (Daily • 1.00%/day)</option>
+              <option value="1.00">Indices / Stocks (Daily • 1.00%/day)</option>
             </select>
           </div>
 
           <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" id="simLongBtn" class="py-2 rounded-xl font-bold text-xs bg-emerald-600 text-white cursor-pointer">▲ LONG</button>
-            <button type="button" id="simShortBtn" class="py-2 rounded-xl font-bold text-xs bg-slate-800 text-slate-400 cursor-pointer">▼ SHORT</button>
+            <button type="button" id="simLongBtn" class="dir-btn dir-btn-long">▲ LONG</button>
+            <button type="button" id="simShortBtn" class="dir-btn dir-btn-idle">▼ SHORT</button>
           </div>
 
           <div class="grid grid-cols-3 gap-2">
@@ -334,7 +451,7 @@
                 <option value="xauusd">XAU/USD Gold (100 oz / lot)</option>
                 <option value="forex">Forex Major e.g. EURUSD (100K units)</option>
                 <option value="crypto">Crypto e.g. BTC/ETH (Units)</option>
-                <option value="stocks">Stocks / Nifty (Shares Qty)</option>
+                <option value="stocks">Stocks / Indices (Shares Qty)</option>
               </select>
             </div>
             <div>
@@ -408,7 +525,7 @@
           </div>
 
           <div id="propSafetyBox" class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-200 leading-relaxed">
-            ✅ Prop-Firm Safe: 1.0% risk per trade leaves safe room under standard 3%–5% daily drawdown rules.
+            ✅ Prop-Firm Safe: 1.0% risk per trade leaves strong buffer under standard 3%–5% daily drawdown rules.
           </div>
         </div>
       </div>
@@ -521,8 +638,13 @@
     </section>
 
     <!-- Educational Disclaimer -->
-    <footer class="text-center text-[11px] text-slate-500 pt-2 pb-4 max-w-3xl mx-auto leading-relaxed">
-      TradePilot AI is an analytical chart journaling, position-sizing, and Monte Carlo simulation platform built for educational use only. It does not provide financial advice or guaranteed trading signals.
+    <footer class="text-center text-[11px] text-slate-500 pt-3 pb-5 max-w-3xl mx-auto leading-relaxed space-y-2">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/25">
+        <span class="text-amber-400 text-xs">♛</span>
+        <span class="text-[11px] text-slate-400">Crafted with Vision by</span>
+        <span class="font-royal royal-name-mini text-xs font-extrabold uppercase">SHAIKH SHAHBAZ</span>
+      </div>
+      <p>TradePilot AI is an analytical chart journaling, position-sizing, and Monte Carlo simulation platform built for educational use only. It does not provide financial advice or guaranteed trading signals.</p>
     </footer>
   </main>
 
@@ -534,12 +656,12 @@
         <button type="button" id="closeSettingsBtn" class="text-slate-400 hover:text-white text-sm cursor-pointer">✕</button>
       </div>
       <div id="modalServerInfo" class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300 leading-relaxed">
-        Checking Render server connection...
+        Checking server connection...
       </div>
       <div>
         <label class="block text-xs text-slate-400 mb-1">Optional Backup Gemini API Key (Local Browser Only)</label>
         <input id="cfgGeminiKey" type="password" placeholder="AIzaSy... (Free from aistudio.google.com)" class="input-dark font-mono-num text-xs" />
-        <p class="text-[11px] text-slate-500 mt-1">Agar Render par GEMINI_API_KEY set hai toh yeh field khaali chhod dein.</p>
+        <p class="text-[11px] text-slate-500 mt-1">Leave blank if GEMINI_API_KEY is already configured on your server.</p>
       </div>
       <button type="button" id="saveSettingsBtn" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm cursor-pointer">Save Settings</button>
     </div>
@@ -615,7 +737,7 @@
         document.getElementById("uploadPlaceholder").classList.add("hidden");
         document.getElementById("chartPreviewWrap").classList.remove("hidden");
         document.getElementById("chartOverlayLayer").classList.add("hidden");
-        showToast("Chart loaded — Analyze dabayein");
+        showToast("Chart loaded — click Analyze");
       };
       img.src = url;
     }
@@ -625,7 +747,6 @@
       e.target.value = "";
     });
 
-    // Drag & Drop + Ctrl+V Paste support
     var dropZone = document.getElementById("dropZone");
     dropZone.addEventListener("dragover", function(e) { e.preventDefault(); dropZone.classList.add("border-blue-500"); });
     dropZone.addEventListener("dragleave", function() { dropZone.classList.remove("border-blue-500"); });
@@ -643,6 +764,79 @@
         }
       }
     });
+
+    // Correctly orient & space overlay lines for both LONG and SHORT setups
+    function positionChartOverlay(a) {
+      var entry = parseFloat(a.entry);
+      var sl = parseFloat(a.stop_loss);
+      var tp1 = parseFloat(a.tp1);
+      var tp2 = parseFloat(a.tp2);
+      if (isNaN(tp2)) tp2 = tp1;
+
+      var isShort = String(a.bias || "").toUpperCase() === "SHORT" || (!isNaN(sl) && !isNaN(entry) && sl > entry);
+
+      // Default clean non-overlapping percentage positions (0% = top, 100% = bottom)
+      var pos = isShort
+        ? { sl: 18, entry: 44, tp1: 70, tp2: 86 }
+        : { tp2: 14, tp1: 30, entry: 56, sl: 82 };
+
+      // If all 4 prices are valid numbers with spread, compute proportional positions with anti-overlap spacing
+      if (!isNaN(entry) && !isNaN(sl) && !isNaN(tp1) && !isNaN(tp2)) {
+        var prices = [
+          { key: "entry", val: entry },
+          { key: "sl", val: sl },
+          { key: "tp1", val: tp1 },
+          { key: "tp2", val: tp2 }
+        ];
+        var minP = Math.min(entry, sl, tp1, tp2);
+        var maxP = Math.max(entry, sl, tp1, tp2);
+        var range = maxP - minP;
+        if (range > 0) {
+          // Higher price -> smaller top% (closer to top of chart)
+          prices.forEach(function(item) {
+            item.pct = 14 + ((maxP - item.val) / range) * 72; // maps to [14%, 86%]
+          });
+          // Sort top-to-bottom and enforce minimum 11% visual gap so labels never collide
+          prices.sort(function(x, y) { return x.pct - y.pct; });
+          for (var i = 1; i < prices.length; i++) {
+            if (prices[i].pct - prices[i - 1].pct < 11) {
+              prices[i].pct = prices[i - 1].pct + 11;
+            }
+          }
+          // Rescale gently back inside [12%, 88%] if pushed past bottom
+          var lastPct = prices[prices.length - 1].pct;
+          if (lastPct > 88) {
+            var shift = lastPct - 88;
+            prices.forEach(function(item) { item.pct = Math.max(10, item.pct - shift); });
+          }
+          prices.forEach(function(item) { pos[item.key] = Math.round(item.pct * 10) / 10; });
+        }
+      }
+
+      document.getElementById("ovLineTp2").style.top = pos.tp2 + "%";
+      document.getElementById("ovLineTp1").style.top = pos.tp1 + "%";
+      document.getElementById("ovLineEntry").style.top = pos.entry + "%";
+      document.getElementById("ovLineSl").style.top = pos.sl + "%";
+
+      document.getElementById("ovEntry").textContent = "ENTRY " + a.entry;
+      document.getElementById("ovSl").textContent = "SL " + a.stop_loss;
+      document.getElementById("ovTp1").textContent = "TP1 " + a.tp1;
+      document.getElementById("ovTp2").textContent = "TP2 " + (a.tp2 || a.tp1);
+
+      // Position shaded Reward Zone (Entry <-> TP2) and Risk Zone (Entry <-> SL)
+      var rwTop = Math.min(pos.entry, pos.tp2);
+      var rwH = Math.abs(pos.tp2 - pos.entry);
+      var rkTop = Math.min(pos.entry, pos.sl);
+      var rkH = Math.abs(pos.sl - pos.entry);
+
+      var rwEl = document.getElementById("ovRewardZone");
+      rwEl.style.top = rwTop + "%";
+      rwEl.style.height = rwH + "%";
+
+      var rkEl = document.getElementById("ovRiskZone");
+      rkEl.style.top = rkTop + "%";
+      rkEl.style.height = rkH + "%";
+    }
 
     function renderAnalysisResult(a, providerName) {
       appState.lastAnalysis = a;
@@ -674,19 +868,15 @@
         return "<li class=\"flex items-start gap-2\"><span class=\"text-emerald-400\">✓</span><span>" + String(item) + "</span></li>";
       }).join("");
 
-      // Update visual overlay lines if preview is visible
       if (!document.getElementById("chartPreviewWrap").classList.contains("hidden")) {
-        document.getElementById("ovEntry").textContent = "ENTRY " + a.entry;
-        document.getElementById("ovSl").textContent = "SL " + a.stop_loss;
-        document.getElementById("ovTp1").textContent = "TP1 " + a.tp1;
-        document.getElementById("ovTp2").textContent = "TP2 " + (a.tp2 || a.tp1);
+        positionChartOverlay(a);
         document.getElementById("chartOverlayLayer").classList.remove("hidden");
       }
     }
 
     document.getElementById("analyzeChartBtn").addEventListener("click", async function() {
       if (!appState.uploadedBase64) {
-        showToast("Pehle chart screenshot upload ya paste karein");
+        showToast("Please upload or paste a chart screenshot first");
         return;
       }
       var btn = document.getElementById("analyzeChartBtn");
@@ -710,7 +900,7 @@
           renderAnalysisResult(data.analysis, data.provider);
           showToast("Chart analysis complete!");
         } else {
-          showToast((data && data.error) || "Analysis failed — API key check karein");
+          showToast((data && data.error) || "Analysis failed — check API key");
         }
       } catch (e) {
         showToast("Server connection error");
@@ -745,10 +935,11 @@
 
     document.getElementById("sendToSimBtn").addEventListener("click", function() {
       var a = appState.lastAnalysis; if (!a) return;
-      setSimDirection(String(a.bias || "LONG").toUpperCase() === "SHORT" ? "SHORT" : "LONG");
+      var dir = (String(a.bias || "").toUpperCase() === "SHORT" || parseFloat(a.stop_loss) > parseFloat(a.entry)) ? "SHORT" : "LONG";
       document.getElementById("simEntry").value = a.entry;
       document.getElementById("simSl").value = a.stop_loss;
       document.getElementById("simTp").value = a.tp1;
+      setSimDirection(dir);
       switchTab("timemachine");
       runSimulation();
     });
@@ -760,26 +951,38 @@
       document.getElementById("calcTp").value = a.tp1;
       switchTab("riskcalc");
       computeRiskCalc();
-      showToast("Levels Risk Calculator mein load ho gaye");
+      showToast("Levels loaded into Risk Calculator");
     });
 
     // ==================== 2. TIME MACHINE (MONTE CARLO) ====================
     function setSimDirection(dir) {
-      appState.simDirection = dir;
-      document.getElementById("simLongBtn").className = dir === "LONG"
-        ? "py-2 rounded-xl font-bold text-xs bg-emerald-600 text-white cursor-pointer"
-        : "py-2 rounded-xl font-bold text-xs bg-slate-800 text-slate-400 cursor-pointer";
-      document.getElementById("simShortBtn").className = dir === "SHORT"
-        ? "py-2 rounded-xl font-bold text-xs bg-rose-600 text-white cursor-pointer"
-        : "py-2 rounded-xl font-bold text-xs bg-slate-800 text-slate-400 cursor-pointer";
+      var d = String(dir || "LONG").toUpperCase() === "SHORT" ? "SHORT" : "LONG";
+      appState.simDirection = d;
+      document.getElementById("simLongBtn").className = d === "LONG" ? "dir-btn dir-btn-long" : "dir-btn dir-btn-idle";
+      document.getElementById("simShortBtn").className = d === "SHORT" ? "dir-btn dir-btn-short" : "dir-btn dir-btn-idle";
     }
+
+    function autoDetectSimDirection() {
+      var entry = parseFloat(document.getElementById("simEntry").value);
+      var sl = parseFloat(document.getElementById("simSl").value);
+      var tp = parseFloat(document.getElementById("simTp").value);
+      if (!isNaN(entry) && !isNaN(sl) && !isNaN(tp)) {
+        if (sl > entry && tp < entry) setSimDirection("SHORT");
+        else if (sl < entry && tp > entry) setSimDirection("LONG");
+      }
+    }
+
     document.getElementById("simLongBtn").addEventListener("click", function() { setSimDirection("LONG"); });
     document.getElementById("simShortBtn").addEventListener("click", function() { setSimDirection("SHORT"); });
+    ["simEntry", "simSl", "simTp"].forEach(function(id) {
+      document.getElementById(id).addEventListener("input", autoDetectSimDirection);
+    });
     document.getElementById("simPreset").addEventListener("change", function(e) {
       document.getElementById("simVol").value = e.target.value;
     });
 
     async function runSimulation() {
+      autoDetectSimDirection();
       var entry = parseFloat(document.getElementById("simEntry").value);
       var sl = parseFloat(document.getElementById("simSl").value);
       var tp = parseFloat(document.getElementById("simTp").value);
@@ -803,7 +1006,7 @@
         });
         var d = await res.json();
         if (!res.ok) {
-          showToast(d.detail || "Invalid levels — LONG/SHORT check karein");
+          showToast(d.detail || "Invalid levels — check Entry, SL, and TP");
           return;
         }
 
@@ -819,7 +1022,6 @@
         evEl.textContent = (d.expected_r >= 0 ? "+" : "") + d.expected_r + " R";
         evEl.className = d.expected_r >= 0 ? "font-bold text-emerald-400 font-mono-num" : "font-bold text-rose-400 font-mono-num";
 
-        // Draw Chart.js Fan Chart
         var labels = [];
         for (var i = 0; i <= d.steps; i++) labels.push("T+" + i);
 
@@ -926,7 +1128,7 @@
         safety.textContent = "⚠️ Moderate Risk: " + riskPct + "% per trade. 2 back-to-back losses (" + (riskPct * 2).toFixed(1) + "%) can breach strict prop-firm daily limits.";
       } else {
         safety.className = "p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-xs text-rose-200 leading-relaxed";
-        safety.textContent = "🚨 High Drawdown Danger: " + riskPct + "% risk ek hi trade mein aapka prop-firm daily drawdown breach kar sakta hai.";
+        safety.textContent = "🚨 High Drawdown Danger: " + riskPct + "% risk on a single trade can immediately breach prop-firm daily drawdown limits.";
       }
     }
 
@@ -966,7 +1168,6 @@
       document.getElementById("kpiExp").textContent = (exp >= 0 ? "+$" : "-$") + Math.abs(exp).toFixed(2);
       document.getElementById("kpiCount").textContent = String(total);
 
-      // Calendar Month Grid
       var yr = appState.calDate.getFullYear();
       var mo = appState.calDate.getMonth();
       var monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -999,10 +1200,9 @@
       }
       document.getElementById("calendarGrid").innerHTML = html;
 
-      // Recent Trades List
       var listEl = document.getElementById("recentTradesList");
       if (!trades.length) {
-        listEl.innerHTML = "<div class=\"text-xs text-slate-500 py-4 text-center\">Abhi koi trade logged nahi hai — upar se trade add karein ya Sample Data load karein.</div>";
+        listEl.innerHTML = "<div class=\"text-xs text-slate-500 py-4 text-center\">No trades logged yet — add a trade above or load Sample Data.</div>";
       } else {
         listEl.innerHTML = trades.slice().reverse().map(function(t) {
           var p = parseFloat(t.pnl) || 0;
@@ -1013,7 +1213,6 @@
         }).join("");
       }
 
-      // Equity Curve Chart
       var eqLabels = ["Start"], eqData = [0], running = 0;
       trades.forEach(function(t, idx) {
         running += parseFloat(t.pnl) || 0;
@@ -1052,7 +1251,7 @@
       var lot = document.getElementById("trLot").value || "0.10";
       var pnl = parseFloat(document.getElementById("trPnl").value);
       var note = document.getElementById("trNote").value.trim();
-      if (!dt || isNaN(pnl)) { showToast("Date aur Net P&L zaroor enter karein"); return; }
+      if (!dt || isNaN(pnl)) { showToast("Please enter both Date and Net P&L"); return; }
       appState.trades.push({ id: "t_" + Date.now(), date: dt, symbol: sym, side: side, lot: lot, pnl: pnl, note: note });
       saveTrades();
       document.getElementById("trPnl").value = "";
@@ -1119,10 +1318,10 @@
       if (d && d.gemini_server_ready) {
         appState.serverReady = true;
         sb.innerHTML = "<span class=\"w-2 h-2 rounded-full bg-emerald-400\"></span> Gemini Vision Ready";
-        info.innerHTML = "<span class=\"text-emerald-400 font-semibold\">🟢 Render Server Connected:</span> GEMINI_API_KEY server par active hai.";
+        info.innerHTML = "<span class=\"text-emerald-400 font-semibold\">🟢 Server Connected:</span> GEMINI_API_KEY is active on your Render backend.";
       } else {
         sb.innerHTML = "<span class=\"w-2 h-2 rounded-full bg-amber-400\"></span> Add Gemini Key";
-        info.innerHTML = "<span class=\"text-amber-300 font-semibold\">⚠️ Server Key Missing:</span> Render Environment Variables mein <code>GEMINI_API_KEY</code> add karein ya neeche backup key paste karein.";
+        info.innerHTML = "<span class=\"text-amber-300 font-semibold\">⚠️ Server Key Missing:</span> Add <code>GEMINI_API_KEY</code> in Render Environment Variables or paste a backup key below.";
       }
     }).catch(function() {});
 
