@@ -1,4 +1,9 @@
-"""TradePilot AI — All-in-One Trading Co-Pilot Backend (FastAPI, Zero-Cost Render Ready)."""
+"""TradePilot AI v2.0 — All-in-One Trading Co-Pilot Backend (FastAPI, Zero-Cost Render Ready).
+Features:
+1. AI Chart Scanner + AI Double-Check Verdict + High-Impact News Risk Filter (Gemini Vision)
+2. Describe-Strategy-in-Words -> MetaTrader 5 (.mq5) & TradingView Pine Script v5 (.pine) Builder
+3. 10,000-Run Monte Carlo Time Machine Simulator (Pure Python)
+"""
 import json
 import math
 import os
@@ -17,7 +22,7 @@ from pydantic import BaseModel, Field
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
 
-app = FastAPI(title="TradePilot AI Co-Pilot", version="1.0.0")
+app = FastAPI(title="TradePilot AI Co-Pilot by Shaikh Shahbaz", version="2.0.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -32,6 +37,21 @@ class ChartAnalyzeRequest(BaseModel):
     mime_type: str = "image/jpeg"
     notes: Optional[str] = ""
     style: Optional[str] = "Intraday / Swing"
+    ai_double_check: bool = True
+    news_filter: bool = True
+    gemini_key: Optional[str] = ""
+
+
+class StrategyGenerateRequest(BaseModel):
+    description: str = Field(..., min_length=5, max_length=3000)
+    platform: str = "mql5"  # "mql5" or "pinescript"
+    symbol: str = "XAUUSD"
+    timeframe: str = "15m"
+    sl_pct: float = Field(0.35, gt=0.01, le=20.0)
+    tp_pct: float = Field(0.70, gt=0.01, le=50.0)
+    risk_pct: float = Field(1.0, gt=0.05, le=10.0)
+    include_trailing_stop: bool = True
+    include_news_filter: bool = True
     gemini_key: Optional[str] = ""
 
 
@@ -45,14 +65,22 @@ class SimulationRequest(BaseModel):
     num_runs: int = Field(10000, ge=500, le=10000)
 
 
-CHART_SYSTEM_PROMPT = """You are an institutional technical chart analyst for educational trade journaling.
-Analyze the uploaded trading chart screenshot carefully. Read the visible price axis, symbol, timeframe, candlesticks, trend structure, liquidity sweeps, order blocks / support & resistance zones.
+CHART_SYSTEM_PROMPT = """You are an institutional technical chart analyst and risk auditor for educational trade journaling.
+Analyze the uploaded trading chart screenshot carefully. Read the visible price axis, symbol, timeframe, candlesticks, trend structure, liquidity sweeps, order blocks / support & resistance zones, and indicators.
+Then run an independent AI Double-Check audit (scoring the setup honestly from 1 to 10 and spotting any traps or counter-trend risks) and a macro News Risk Assessment for the detected asset (e.g. XAU/USD & USD pairs -> US CPI, NFP, FOMC, Powell speeches; EUR -> ECB; NIFTY -> RBI/Expiry; BTC -> US CPI/ETF flows).
+
 Return ONLY a valid raw JSON object (no markdown fences, no extra commentary) with these exact keys:
 {
   "pair": "string (e.g. XAU/USD, BTC/USD, NIFTY 50, EUR/USD)",
   "timeframe": "string (e.g. 15m, 1H, 4H, 1D)",
   "bias": "LONG or SHORT or NEUTRAL",
-  "confidence": 75,
+  "confidence": 78,
+  "setup_score": 8,
+  "verdict": "YES" or "CAUTION" or "NO",
+  "double_check_reason": "1-2 sharp sentences auditing R:R quality, trend confluence, and biggest trap/fakeout risk.",
+  "news_risk_level": "LOW" or "MEDIUM" or "HIGH",
+  "news_events": ["US CPI / Core CPI", "FOMC / Fed Speech", "NFP Jobs Data"],
+  "news_advice": "1 concise sentence advising how to handle session/macro volatility for this pair.",
   "order_type": "Market or Buy Limit or Sell Limit or Wait for Confirmation",
   "entry": 2650.50,
   "stop_loss": 2638.00,
@@ -73,14 +101,48 @@ Rules:
 - entry, stop_loss, tp1, tp2 MUST be numeric floats matching the visible chart price scale.
 - For LONG: stop_loss < entry < tp1 < tp2.
 - For SHORT: tp2 < tp1 < entry < stop_loss.
+- setup_score MUST be an integer from 1 to 10. verdict MUST be "YES" (score >= 7), "CAUTION" (5-6), or "NO" (<= 4).
 - Never promise guaranteed profit; frame as technical chart analysis for educational use."""
+
+
+STRATEGY_SYSTEM_PROMPT = """You are a Principal Quantitative Developer specializing in MetaTrader 5 (MQL5) Expert Advisors and TradingView Pine Script v5 strategies.
+Convert the trader's plain-English strategy description into clean, complete, compilable, production-ready code with zero placeholder TODOs.
+
+Return ONLY a valid raw JSON object (no markdown fences outside JSON) with these exact keys:
+{
+  "strategy_name": "Short clean title (e.g. EMA 9/21 Pullback Scalper)",
+  "filename": "Clean filename ending in .mq5 or .pine (e.g. TradePilot_EMA_Scalper.mq5)",
+  "platform": "MQL5 (MetaTrader 5)" or "Pine Script v5 (TradingView)",
+  "summary": "2 concise sentences explaining how the automated strategy works.",
+  "entry_rules": ["Rule 1", "Rule 2", "Rule 3"],
+  "exit_rules": ["Rule 1", "Rule 2"],
+  "risk_rules": ["Rule 1", "Rule 2"],
+  "backtest_checklist": [
+    "Checklist item 1",
+    "Checklist item 2",
+    "Checklist item 3",
+    "Checklist item 4"
+  ],
+  "code": "Full, complete, properly indented source code as a single JSON string using \\n for newlines."
+}
+
+Coding Standards:
+- If platform is mql5:
+  * Include `#property strict`, `#property copyright "TradePilot AI by Shaikh Shahbaz"`, `#include <Trade\\Trade.mqh>`.
+  * Use `CTrade trade;` with proper `input` parameters (LotSize / RiskPercent, SLPercent, TPPercent, MagicNumber, MaxSpreadPoints, SessionStartHour, SessionEndHour, UseTrailingStop, NewsPauseFilter).
+  * Properly create indicator handles in `OnInit()`, release them in `OnDeinit()`, copy buffers in `OnTick()` on new bar, check existing positions by MagicNumber, normalize prices with `_Digits`, and execute `trade.Buy` / `trade.Sell`.
+  * Must be valid MQL5 syntax (no MQL4 `OrderSend` / `iMA` direct value calls; always use `CopyBuffer`).
+- If platform is pinescript:
+  * Start with `//@version=5` and `strategy(..., overlay=true, default_qty_type=strategy.percent_of_equity, ...)`.
+  * Include clean `input.*` settings for indicators, SL %, TP %, trailing stop toggle, and session/news avoidance window.
+  * Plot key indicators and buy/sell markers clearly on chart, and execute `strategy.entry` and `strategy.exit`.
+- Never claim guaranteed profits; include a short educational header comment."""
 
 
 def _parse_json_safe(raw_text: str) -> Optional[dict]:
     txt = (raw_text or "").strip()
     if not txt:
         return None
-    # Strip markdown code fences if model included them
     txt = re.sub(r"^```(?:json)?\s*", "", txt, flags=re.IGNORECASE)
     txt = re.sub(r"\s*```$", "", txt)
     try:
@@ -96,7 +158,7 @@ def _parse_json_safe(raw_text: str) -> Optional[dict]:
     return None
 
 
-async def _discover_gemini_vision_models(client: httpx.AsyncClient, api_key: str) -> List[str]:
+async def _discover_gemini_models(client: httpx.AsyncClient, api_key: str) -> List[str]:
     try:
         r = await client.get(f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}")
         if r.status_code != 200:
@@ -117,7 +179,12 @@ async def _discover_gemini_vision_models(client: httpx.AsyncClient, api_key: str
 @app.get("/api/health")
 async def health():
     has_gemini = bool(os.getenv("GEMINI_API_KEY", "").strip())
-    return {"status": "ok", "gemini_server_ready": has_gemini}
+    return {
+        "status": "ok",
+        "version": "2.0.0",
+        "gemini_server_ready": has_gemini,
+        "agents": ["SCAN", "VET", "NEWS", "RISK", "CODER"],
+    }
 
 
 @app.post("/api/analyze-chart")
@@ -126,7 +193,7 @@ async def analyze_chart(req: ChartAnalyzeRequest):
     if not api_key:
         return {
             "ok": False,
-            "error": "GEMINI_API_KEY set nahi hai. Render Environment Variables ya app Settings (⚙️) mein apni free Gemini API key add karein.",
+            "error": "GEMINI_API_KEY is not configured. Add it in Render Environment Variables or ⚙️ API Key settings.",
         }
 
     b64 = req.image_base64.strip()
@@ -134,6 +201,8 @@ async def analyze_chart(req: ChartAnalyzeRequest):
         b64 = b64.split(",", 1)[1]
 
     user_text = f"Trading Style: {req.style or 'Intraday / Swing'}. "
+    user_text += f"AI Double-Check Audit: {'ENABLED (be strict and realistic)' if req.ai_double_check else 'BASIC'}. "
+    user_text += f"High-Impact News Filter: {'ENABLED (list relevant macro events like CPI, NFP, FOMC, RBI/ECB)' if req.news_filter else 'STANDARD'}. "
     if req.notes:
         user_text += f"Trader notes: {req.notes.strip()}. "
     user_text += "Extract exact price levels from the chart's right-side price scale and return strict JSON."
@@ -151,14 +220,14 @@ async def analyze_chart(req: ChartAnalyzeRequest):
         ],
         "generationConfig": {
             "temperature": 0.2,
-            "maxOutputTokens": 2048,
+            "maxOutputTokens": 2400,
             "responseMimeType": "application/json",
         },
     }
 
     errors: List[str] = []
     async with httpx.AsyncClient(timeout=60.0) as client:
-        discovered = await _discover_gemini_vision_models(client, api_key)
+        discovered = await _discover_gemini_models(client, api_key)
         models = discovered or ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
 
         for model in models:
@@ -182,7 +251,68 @@ async def analyze_chart(req: ChartAnalyzeRequest):
             except Exception as e:
                 errors.append(f"{model}: {type(e).__name__}")
 
-    return {"ok": False, "error": "Chart analyze nahi ho paya: " + " | ".join(errors)}
+    return {"ok": False, "error": "Chart analysis failed: " + " | ".join(errors)}
+
+
+@app.post("/api/generate-strategy")
+async def generate_strategy(req: StrategyGenerateRequest):
+    api_key = (os.getenv("GEMINI_API_KEY") or req.gemini_key or "").strip()
+    if not api_key:
+        return {
+            "ok": False,
+            "error": "GEMINI_API_KEY is not configured. Add it in Render Environment Variables or ⚙️ API Key settings.",
+        }
+
+    plat = "pinescript" if "pine" in (req.platform or "").lower() else "mql5"
+    plat_label = "TradingView Pine Script v5 (.pine)" if plat == "pinescript" else "MetaTrader 5 MQL5 Expert Advisor (.mq5)"
+
+    user_prompt = (
+        f"Target Platform: {plat_label}\n"
+        f"Symbol: {req.symbol.upper().strip()} | Timeframe: {req.timeframe.strip()}\n"
+        f"Default Risk Controls: Stop Loss = {req.sl_pct}%, Take Profit = {req.tp_pct}%, Risk per Trade = {req.risk_pct}%\n"
+        f"Include Trailing Stop Logic: {'YES' if req.include_trailing_stop else 'NO'}\n"
+        f"Include Session/News Avoidance Guard: {'YES (skip high-volatility news window / outside session hours)' if req.include_news_filter else 'NO'}\n\n"
+        f"Trader's Strategy Description:\n{req.description.strip()}\n\n"
+        f"Generate the complete structured JSON response with compilable {plat.upper()} code."
+    )
+
+    payload_base = {
+        "systemInstruction": {"parts": [{"text": STRATEGY_SYSTEM_PROMPT}]},
+        "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+        "generationConfig": {
+            "temperature": 0.25,
+            "maxOutputTokens": 6000,
+            "responseMimeType": "application/json",
+        },
+    }
+
+    errors: List[str] = []
+    async with httpx.AsyncClient(timeout=75.0) as client:
+        discovered = await _discover_gemini_models(client, api_key)
+        models = discovered or ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
+
+        for model in models:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+            try:
+                r = await client.post(url, json=payload_base)
+                if r.status_code == 200:
+                    data = r.json()
+                    cands = data.get("candidates") or []
+                    raw_txt = ""
+                    if cands:
+                        for p in (cands[0].get("content") or {}).get("parts") or []:
+                            if isinstance(p, dict) and p.get("text"):
+                                raw_txt += p["text"]
+                    parsed = _parse_json_safe(raw_txt)
+                    if parsed and parsed.get("code"):
+                        return {"ok": True, "provider": f"Gemini Coder ({model})", "strategy": parsed}
+                    errors.append(f"{model}: invalid JSON")
+                else:
+                    errors.append(f"{model}: HTTP {r.status_code}")
+            except Exception as e:
+                errors.append(f"{model}: {type(e).__name__}")
+
+    return {"ok": False, "error": "Strategy generation failed: " + " | ".join(errors)}
 
 
 @app.post("/api/simulate")
@@ -196,9 +326,9 @@ async def simulate_time_machine(req: SimulationRequest):
     tp = float(req.take_profit)
 
     if direction == "LONG" and not (sl < entry < tp):
-        raise HTTPException(status_code=400, detail="LONG setup ke liye Stop Loss < Entry < Take Profit hona chahiye.")
+        raise HTTPException(status_code=400, detail="For LONG setup, Stop Loss must be below Entry and Take Profit above Entry.")
     if direction == "SHORT" and not (tp < entry < sl):
-        raise HTTPException(status_code=400, detail="SHORT setup ke liye Take Profit < Entry < Stop Loss hona chahiye.")
+        raise HTTPException(status_code=400, detail="For SHORT setup, Take Profit must be below Entry and Stop Loss above Entry.")
 
     sigma = max(0.0005, float(req.volatility_pct) / 100.0)
     drift = -0.5 * sigma * sigma
@@ -221,7 +351,7 @@ async def simulate_time_machine(req: SimulationRequest):
 
     for run in range(num_runs):
         price = entry
-        hit = 0  # 1 = TP, -1 = SL, 0 = OPEN
+        hit = 0
         keep_path = run < 36
         if keep_path:
             path = [round(price, dec)]
@@ -312,13 +442,13 @@ async def simulate_time_machine(req: SimulationRequest):
 @app.get("/manifest.json")
 async def manifest():
     return {
-        "name": "TradePilot AI — Trading Co-Pilot",
+        "name": "TradePilot AI by Shaikh Shahbaz",
         "short_name": "TradePilot",
         "start_url": "/",
         "display": "standalone",
         "background_color": "#090D16",
         "theme_color": "#090D16",
-        "description": "AI Chart Scanner, Monte Carlo Time Machine, Risk Calculator & P&L Journal",
+        "description": "AI Chart Scanner, AI Double-Check & News Guard, MQL5/Pine Strategy Builder, 10K Time Machine & P&L Journal",
     }
 
 
